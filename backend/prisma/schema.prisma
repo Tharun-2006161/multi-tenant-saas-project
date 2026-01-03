@@ -45,7 +45,8 @@ enum TaskPriority {
   high
 }
 
-
+/// Tenant represents an organization in the multi-tenant system.
+/// All tenant-specific data is isolated using tenant_id.
 model tenants {
   id                String       @id @default(uuid())
   name              String
@@ -62,7 +63,8 @@ model tenants {
   tasks             tasks[]
   audit_logs        audit_logs[]
 }
-
+/// Users belong to a tenant except super_admin users (tenant_id = NULL).
+/// Email is unique per tenant, not globally.
 model users {
   id            String       @id @default(uuid())
   tenant_id     String?
@@ -80,8 +82,11 @@ model users {
   audit_logs    audit_logs[]
 
   @@unique([tenant_id, email])
+  @@index([tenant_id])
 }
 
+
+/// Projects are created within a tenant and owned by a creator user.
 model projects {
   id          String        @id @default(uuid())
   tenant_id   String
@@ -95,8 +100,11 @@ model projects {
   tenant      tenants       @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
   creator     users         @relation("CreatedProjects", fields: [created_by], references: [id])
   tasks       tasks[]
-}
 
+  @@index([tenant_id])
+
+}
+/// Tasks belong to a project and inherit tenant isolation from the project.
 model tasks {
   id           String       @id @default(uuid())
   project_id   String
@@ -113,8 +121,12 @@ model tasks {
   tenant       tenants       @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
   project      projects      @relation(fields: [project_id], references: [id], onDelete: Cascade)
   assignee     users?        @relation("AssignedTasks", fields: [assigned_to], references: [id])
+
+  @@index([tenant_id, project_id])
+
 }
 
+/// Audit logs track all important actions for security and compliance.
 model audit_logs {
   id          String   @id @default(uuid())
   tenant_id   String
@@ -127,4 +139,7 @@ model audit_logs {
 
   tenant      tenants  @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
   user        users?   @relation(fields: [user_id], references: [id])
+
+  @@index([tenant_id])
+
 }
