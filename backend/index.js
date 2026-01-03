@@ -1,3 +1,6 @@
+// Database connection utility
+// Responsible for establishing and validating MongoDB connection at startup
+
 const mongoose = require("mongoose");
 
 const connectDB = async () => {
