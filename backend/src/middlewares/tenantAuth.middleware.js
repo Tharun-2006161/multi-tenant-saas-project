@@ -1,3 +1,7 @@
+// Tenant isolation middleware
+// Ensures all database queries are restricted to the authenticated tenant
+
+
 export const tenantAccessMiddleware = (req, res, next) => {
   const { role, tenantId: userTenantId } = req.user;
   const { tenantId } = req.params;
