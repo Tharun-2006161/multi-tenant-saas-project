@@ -1,3 +1,7 @@
+// Audit logging utility
+// Records critical system actions for security and compliance tracking
+
+
 import prisma from '../config/prisma.js';
 
 export const logAudit = async ({
