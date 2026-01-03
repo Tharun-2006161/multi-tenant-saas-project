@@ -259,3 +259,8 @@ Includes:
 * Auth requirements
 * Request & response examples
 
+## 🧪 Evaluation Notes
+
+- Application is fully dockerized and starts with `docker-compose up -d`
+- Database migrations and seed data run automatically on startup
+- Test credentials are provided in `submission.json`
