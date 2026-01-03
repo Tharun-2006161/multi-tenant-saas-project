@@ -1,3 +1,6 @@
+# Frontend Dockerfile
+# Builds and serves the frontend application inside a Docker container
+
 FROM node:20-alpine
 
 WORKDIR /app
