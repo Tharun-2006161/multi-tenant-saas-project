@@ -1,3 +1,6 @@
+# Backend Dockerfile
+# Builds and runs the backend API service inside a Docker container
+
 # Use Node 20 Alpine
 FROM node:20-alpine
 
