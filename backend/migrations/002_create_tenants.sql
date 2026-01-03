@@ -1,4 +1,7 @@
--- UP
+-- Migration: Create tenants table
+-- Purpose: Stores organization-level data for multi-tenant SaaS architecture
+
+--UP
 CREATE TABLE tenants (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name VARCHAR(255) NOT NULL,
