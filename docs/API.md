@@ -1,5 +1,7 @@
 # API Documentation
 
+> Version: v1 | Format: REST | Auth: JWT Bearer Token
+
 **Multi-Tenant SaaS Project & Task Manager**
 
 Base URL (Docker / Local):
