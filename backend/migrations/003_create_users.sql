@@ -1,3 +1,6 @@
+-- Migration: Create users table
+-- Purpose: Stores users with tenant isolation and role-based access
+
 -- UP
 CREATE TABLE users (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
