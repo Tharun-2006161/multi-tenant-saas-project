@@ -1,3 +1,7 @@
+// Authentication middleware / utility
+// Validates JWT token and extracts user, tenant, and role information
+
+
 import jwt from "jsonwebtoken";
 
 const authMiddleware = (req, res, next) => {
