@@ -1,3 +1,7 @@
+-- Migration: Create projects table
+-- Purpose: Stores tenant-specific projects with ownership
+
+
 -- UP
 CREATE TABLE projects (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
