@@ -17,3 +17,10 @@
 - Node.js 18+
 - PostgreSQL 15
 - Docker and Docker Compose
+
+## Dockerized Development
+
+The backend, frontend, and database are containerized using Docker.
+All services can be started together using a single command:
+
+docker-compose up -d
