@@ -1,3 +1,7 @@
+-- Migration: Create audit_logs table
+-- Purpose: Tracks important actions for security and auditing
+
+
 -- UP
 CREATE TABLE audit_logs (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
