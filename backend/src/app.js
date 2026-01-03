@@ -1,3 +1,7 @@
+// Standard API response format:
+// { success: boolean, message?: string, data?: object }
+
+
 import express from 'express';
 import cors from 'cors';
 import morgan from 'morgan';
