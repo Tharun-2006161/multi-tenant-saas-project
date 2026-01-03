@@ -1,3 +1,7 @@
+-- Seed Data: Initial system setup
+-- Purpose: Creates super admin, demo tenant, users, projects, and tasks
+
+
 -- SUPER ADMIN (NO TENANT)
 INSERT INTO users (
     email, password_hash, full_name, role
