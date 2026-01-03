@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "purpose": "Test credentials for automated evaluation",
+    "note": "Credentials are for evaluation only, not production use"
+  },
   "testCredentials": {
     "superAdmin": {
       "email": "superadmin@system.com",
