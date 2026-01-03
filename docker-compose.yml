@@ -1,3 +1,7 @@
+# Docker Compose configuration
+# Defines database, backend, and frontend services for one-command deployment
+# All services start using: docker-compose up -d
+
 version: '3.8'
 
 services:
