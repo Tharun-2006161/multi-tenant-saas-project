@@ -1,3 +1,7 @@
+-- Migration: Create tasks table
+-- Purpose: Stores tasks under projects with tenant isolation
+
+
 -- UP
 CREATE TABLE tasks (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
