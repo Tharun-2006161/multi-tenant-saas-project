@@ -71,6 +71,15 @@ This application follows a **three-tier architecture**:
 3. **Database (PostgreSQL)**  
    - Isolated persistent storage using Docker volumes  
    - Initialized automatically using migration and seed SQL files
+
+## 🧩 Multi-Tenant Architecture Overview
+
+The platform uses a **shared database and shared schema** multi-tenant architecture.
+Each record is associated with a `tenant_id` to ensure strict data isolation between tenants.
+All backend APIs automatically enforce tenant-level filtering based on the authenticated
+user’s JWT token. Super admin users operate at the system level and are not associated
+with any tenant. This approach ensures scalability, cost efficiency, and strong
+security boundaries between organizations.
    
 ### Architecture Diagram
 
